@@ -27,7 +27,7 @@ export const fetchJSON = (url: string): Promise<any> =>
 
         res.on('error', reject)
       },
-    )
+    ).on('error', reject)
   })
 
 export const downloadFile = (url: string, outFile: string) =>
@@ -68,6 +68,7 @@ export function runCommand(cmd: string[]) {
     ps.stderr.on('data', (data) => {
       output += data.toString()
     })
+    ps.on('error', reject)
     ps.on('exit', (code) => {
       if (code === 0) {
         resolve(true)
